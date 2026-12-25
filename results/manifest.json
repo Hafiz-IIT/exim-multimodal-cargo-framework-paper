@@ -1,6 +1,6 @@
 {
   "study": "exim-document-and-cargo-evidence-evaluation",
-  "status": "not_run",
+  "status": "partial_component_validation",
   "results_available": false,
   "data_type": "synthetic_or_lawfully_deidentified_only",
   "required_metrics": [
@@ -15,13 +15,18 @@
     "Components are separate prototypes, not an integrated end-to-end operational system.",
     "Source hashes do not authenticate origin or prove independent provenance.",
     "Dependency groups are caller-declared and unauthenticated.",
-    "No physical scanner, customs integration, or real-shipment benchmark is validated."
+    "No physical scanner, customs integration, or real-shipment benchmark is validated.",
+    "Component unit tests and CI pass; a local Ollama smoke test is in progress on a synthetic invoice fixture.",
+    "No integrated end-to-end or operational shipment evaluation is available."
   ],
   "implemented_methods": [
     "field_level_evidence_reconciliation",
     "duplicate_hash_detection",
     "document_version_ambiguity_detection",
     "caller_declared_dependency_group_sensor_fusion",
-    "synthetic_threshold_cargo_discrepancy_benchmark"
+    "synthetic_threshold_cargo_discrepancy_benchmark",
+    "local_llm_field_extraction_with_ocr_span_grounding",
+    "transitive_caller_declared_sensor_dependency_lineage",
+    "sqlite_case_snapshots_and_hash_chained_events"
   ]
 }
