@@ -2,33 +2,48 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage{hyperref}
-\title{A Research Framework for Evidence-Gated Multimodal Cargo Inspection in EXIM Workflows}
+\title{Evidence-Gated Multimodal Cargo Review for EXIM Workflows: A Systems Research Framework}
 \author{Syed Hafiz Ali}
-\date{Research and system-design manuscript in preparation}
+\date{Research manuscript in preparation}
 \begin{document}
 \maketitle
 \begin{abstract}
-This manuscript describes a proposed evidence-centered architecture for assisting export-import documentation and cargo discrepancy review. It connects document extraction, declaration comparison, cargo observations, provenance, role-based review, and human escalation. The framework is a design and research direction; it does not claim deployed customs integration, certified scanning hardware, regulatory approval, or validated operational performance.
+This manuscript defines a systems research framework for evidence-preserving EXIM document and cargo discrepancy review. The implemented software prototypes cover two narrow components: field-level reconciliation of document-derived evidence with duplicate-source and version-ambiguity states, and rule-based fusion of categorical sensor observations that counts each caller-declared dependency group once and escalates within-group disagreement. A separate synthetic cargo benchmark evaluates threshold-based discrepancy detection. These components do not constitute an integrated operational system. No physical scanner, customs-system connector, authenticated source-independence service, or validated real-shipment benchmark is claimed. The research contribution sought is a falsifiable framework for preserving provenance, exposing correlated evidence, and requiring human review when evidence is insufficient or inconsistent.
 \end{abstract}
+
 \section{Operational motivation}
-The relevant international frameworks call for risk-based customs controls and describe the role of non-intrusive inspection equipment where available and appropriate \cite{wto2014tfa,wco2025safe,wco2025nii}. The ITC/UNCTAD technical note on WTO TFA Article 7.4 explains risk-based selectivity and the distinction between high- and low-risk consignments \cite{unctad2021risk}.
-Trade and logistics workflows combine heterogeneous documents and physical observations. Errors may arise from extraction, inconsistent declarations, stale records, missing evidence, or mismatched cargo attributes. A useful assistant must preserve source provenance and distinguish uncertainty from verified discrepancy.
-\section{Proposed architecture}
-The framework separates ingestion, document normalization, entity extraction, cross-document consistency checks, cargo-observation comparison, evidence scoring, role-based authorization, and review queues. Each finding should retain source references, timestamps, confidence, and a human-readable reason.
+International trade facilitation frameworks describe risk management and the role of non-intrusive inspection where appropriate \cite{wto2014tfa,wco2025safe,wco2025nii}. Trade workflows combine heterogeneous records and physical observations. Errors can arise from extraction, inconsistent declarations, stale references, missing evidence, or mismatched cargo attributes. An assistant should preserve provenance and distinguish an extracted value from a verified operational fact.
+
+\section{Implemented software components}
+The companion software includes a field-level evidence ledger that normalizes selected values, groups identical file hashes, flags conflicting observations, and treats multiple hashes under one logical document identifier as version ambiguity. It does not authenticate document origin or prove independence between distinct document identifiers.
+
+A separate cargo consistency prototype compares declared and observed measurements against explicit tolerances. Its synthetic benchmark varies weight and dimension thresholds over generated scenarios and reports confusion-matrix metrics with Wilson intervals. A categorical fusion prototype retains only the strongest observation within each caller-declared dependency group and escalates if one group contains conflicting categories. The group label is an input assertion, not an authenticated dependency graph.
+
 \section{Evidence model}
-Let each claim be represented by a value, source, timestamp, extraction method, and review state. Agreement among documents is not necessarily independent corroboration: copied or derived documents may share a common upstream error. The design therefore records source lineage and flags correlated evidence.
+Represent a field claim as
+\[
+e=(v,d,h,p,s,m,c),
+\]
+where $v$ is the extracted value, $d$ the logical document identifier, $h$ the source-file digest, $p$ the page, $s$ the supporting text span, $m$ the extraction method, and $c$ the extractor confidence. Confidence is not assumed calibrated. Identical hashes are not counted as distinct source support; multiple hashes under one document identifier are treated as version ambiguity. Agreement remains corroboration, not proof of truth or independent origin.
+
 \section{Cargo observation boundary}
-The software framework may accept externally produced observations such as category, dimensions, weight, seal state, or scanner-derived signals. It does not itself create X-ray, gamma, terahertz, RFID, or other physical sensing capability. Hardware integration and calibration are separate validation requirements.
+The software accepts externally supplied observations such as category, dimensions, weight, or seal state. It does not create X-ray, gamma, terahertz, RFID, or other physical sensing capability. Sensor calibration, device identity, timestamp integrity, and chain of custody require separate hardware and operational validation.
+
 \section{Evaluation design}
-Use synthetic invoices, packing lists, declarations, and cargo observations with labelled missing fields, extraction errors, stale authorizations, copied-source conflicts, and adversarial inconsistencies. Evaluate field extraction separately from discrepancy detection and decision quality. Report precision, recall, calibration, false escalation, missed discrepancy, and evidence traceability.
+Evaluate extraction, cross-document consistency, categorical sensor fusion, and action governance as separate tasks. Synthetic experiments should include missing fields, OCR substitutions, unit errors, copied documents, version changes, correlated channels, and declaration-versus-observation mismatches. Report field-level precision and recall, discrepancy precision and recall, false escalation, missed discrepancy, interval uncertainty, review-trigger rate, and provenance completeness. Synthetic performance must not be described as operational accuracy.
+
 \section{Governance and human review}
-The system should recommend rather than silently execute consequential customs or financial actions. Low-confidence, conflicting, stale, or high-impact cases should be routed to authorized human reviewers with a complete evidence packet and audit record.
-\section{Results}
-No real-world accuracy, throughput, or deployment results are claimed in this manuscript. Synthetic evaluations must be labelled as such.
+The software prototypes are advisory components, not autonomous customs or financial agents. Missing, low-confidence, conflicting, stale, or high-impact evidence should result in verification or escalation. A future integrated system requires authenticated reviewer identities, durable event storage, permissioned external integrations, access controls, and auditable human decisions.
+
+\section{Results and evidence status}
+The implemented components are software prototypes and synthetic evaluation harnesses. No integrated end-to-end system, real-shipment benchmark, calibrated scanner, customs integration, operational throughput result, or stakeholder validation is reported.
+
 \section{Limitations}
-The current manuscript is an architecture and evaluation proposal. Access to representative lawful datasets, customs-system interfaces, calibrated scanning devices, security review, and operational validation remains future work.
+The current system components are separate and use simplified assumptions. Source-dependency groups are caller-declared; file hashes establish byte identity, not origin authenticity. Synthetic sensor distributions do not represent calibrated scanner behavior. Representative lawfully usable linked shipment datasets, independent annotation, security review, and operational validation remain outstanding.
+
 \section{Conclusion}
-The central contribution sought is not a generic document chatbot, but an evidence-preserving workflow for identifying discrepancies and escalating decisions in regulated trade operations. Its utility must be established through transparent evaluation and real stakeholder review.
+The central research question is whether explicit evidence lineage and conservative conflict handling can improve discrepancy review without hiding uncertainty. Answering it requires independent ground truth, realistic source dependencies, human-review traces, and evaluation beyond synthetic prototypes.
+
 \begin{thebibliography}{9}
 \bibitem{wto2014tfa} World Trade Organization. Agreement on Trade Facilitation, Article 7, including provisions on risk management and release and clearance of goods. Official legal text: \url{https://www.wto.org/english/docs_e/legal_e/tfa-nov14_e.htm}.
 \bibitem{wco2025safe} World Customs Organization. SAFE Framework of Standards to Secure and Facilitate Global Trade, 2025 edition. \url{https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/facilitation/instruments-and-tools/tools/safe-package/safe-framework-2025_en.pdf}.
