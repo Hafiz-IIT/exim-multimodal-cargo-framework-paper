@@ -29,6 +29,13 @@ where $v$ is the extracted value, $d$ the logical document identifier, $h$ the s
 \section{Cargo observation boundary}
 The software accepts externally supplied observations such as category, dimensions, weight, or seal state. It does not create X-ray, gamma, terahertz, RFID, or other physical sensing capability. Sensor calibration, device identity, timestamp integrity, and chain of custody require separate hardware and operational validation.
 
+\section{Additional prototype components}
+The document benchmark now includes an optional local OpenAI-compatible LLM extractor. It accepts OCR text and returns structured field candidates with a claimed evidence span. A candidate is retained only if its span occurs in the supplied OCR text after whitespace normalization and the extracted value occurs within that span. This rejects ungrounded model suggestions but does not prove the value is correct, the OCR is accurate, or the model confidence is calibrated. The local smoke workflow uses a synthetic invoice fixture; it does not send operational documents to a hosted model.
+
+The cargo-scan fusion prototype now accepts declared \texttt{derived\_from} lineage edges and merges observations transitively when they share an upstream source. This prevents downstream classifiers derived from one sensor stream from being counted as independent support. The lineage remains caller-declared and unauthenticated.
+
+The EXIM workflow prototype now has a local SQLite case store with hashed case snapshots and per-case SHA-256 event chains. On process restart, a persisted verification flag is not trusted; the restored case must be re-authenticated and re-verified. The hash chain detects local mutation but is not tamper-proof against a database administrator who can rewrite the database and recompute hashes. Signed external checkpoints and authenticated identity infrastructure remain future requirements.
+
 \section{Evaluation design}
 Evaluate extraction, cross-document consistency, categorical sensor fusion, and action governance as separate tasks. Synthetic experiments should include missing fields, OCR substitutions, unit errors, copied documents, version changes, correlated channels, and declaration-versus-observation mismatches. Report field-level precision and recall, discrepancy precision and recall, false escalation, missed discrepancy, interval uncertainty, review-trigger rate, and provenance completeness. Synthetic performance must not be described as operational accuracy.
 
@@ -36,7 +43,7 @@ Evaluate extraction, cross-document consistency, categorical sensor fusion, and 
 The software prototypes are advisory components, not autonomous customs or financial agents. Missing, low-confidence, conflicting, stale, or high-impact evidence should result in verification or escalation. A future integrated system requires authenticated reviewer identities, durable event storage, permissioned external integrations, access controls, and auditable human decisions.
 
 \section{Results and evidence status}
-The implemented components are software prototypes and synthetic evaluation harnesses. No integrated end-to-end system, real-shipment benchmark, calibrated scanner, customs integration, operational throughput result, or stakeholder validation is reported.
+The implemented components are separate software prototypes with unit tests and synthetic evaluation harnesses. A local LLM extraction smoke workflow is being executed against a synthetic invoice fixture. No integrated end-to-end system, real-shipment benchmark, calibrated scanner, customs integration, operational throughput result, or stakeholder validation is reported.
 
 \section{Limitations}
 The current system components are separate and use simplified assumptions. Source-dependency groups are caller-declared; file hashes establish byte identity, not origin authenticity. Synthetic sensor distributions do not represent calibrated scanner behavior. Representative lawfully usable linked shipment datasets, independent annotation, security review, and operational validation remain outstanding.
