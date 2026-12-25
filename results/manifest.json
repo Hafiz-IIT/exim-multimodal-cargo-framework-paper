@@ -3,6 +3,25 @@
   "status": "not_run",
   "results_available": false,
   "data_type": "synthetic_or_lawfully_deidentified_only",
-  "required_metrics": ["field_precision", "field_recall", "discrepancy_precision", "discrepancy_recall", "false_escalation_rate", "traceability_coverage"],
-  "notes": "No customs deployment, certified scanner, or real-world validation is claimed."
+  "required_metrics": [
+    "field_precision",
+    "field_recall",
+    "discrepancy_precision",
+    "discrepancy_recall",
+    "false_escalation_rate",
+    "traceability_coverage"
+  ],
+  "notes": [
+    "Components are separate prototypes, not an integrated end-to-end operational system.",
+    "Source hashes do not authenticate origin or prove independent provenance.",
+    "Dependency groups are caller-declared and unauthenticated.",
+    "No physical scanner, customs integration, or real-shipment benchmark is validated."
+  ],
+  "implemented_methods": [
+    "field_level_evidence_reconciliation",
+    "duplicate_hash_detection",
+    "document_version_ambiguity_detection",
+    "caller_declared_dependency_group_sensor_fusion",
+    "synthetic_threshold_cargo_discrepancy_benchmark"
+  ]
 }
