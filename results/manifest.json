@@ -1,7 +1,7 @@
 {
   "study": "exim-document-and-cargo-evidence-evaluation",
-  "status": "partial_component_validation",
-  "results_available": false,
+  "status": "partial_component_validation_with_synthetic_llm_smoke",
+  "results_available": true,
   "data_type": "synthetic_or_lawfully_deidentified_only",
   "required_metrics": [
     "field_precision",
@@ -28,5 +28,13 @@
     "local_llm_field_extraction_with_ocr_span_grounding",
     "transitive_caller_declared_sensor_dependency_lineage",
     "sqlite_case_snapshots_and_hash_chained_events"
-  ]
+  ],
+  "local_llm_smoke": {
+    "model": "qwen2.5:1.5b",
+    "workflow_run": "https://github.com/Hafiz-IIT/exim-document-truth-bench/actions/runs/51776122288",
+    "accepted_fields": 9,
+    "total_candidate_fields": 9,
+    "dataset": "one synthetic invoice OCR fixture",
+    "interpretation": "pipeline grounding smoke only; not extraction accuracy"
+  }
 }
