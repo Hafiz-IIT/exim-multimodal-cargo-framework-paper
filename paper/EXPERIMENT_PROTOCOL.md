@@ -1,26 +1,23 @@
 # Evaluation protocol — EXIM multimodal cargo and document framework
 
 ## Evaluation separation
-Measure document extraction, cross-document consistency, cargo-observation comparison, evidence provenance, and final review decisions as separate tasks. Do not collapse them into one accuracy score.
+Measure document extraction, cross-document consistency, cargo-observation comparison, evidence provenance, sensor dependency, and final review decisions as separate tasks. Do not collapse them into one accuracy score.
 
-## Synthetic scenario families
-- missing invoice or packing-list fields
-- OCR substitutions and numeric parsing errors
-- inconsistent quantities, weights, package counts, and identifiers
-- stale authorization or reference data
-- copied documents with correlated upstream errors
-- declaration-versus-observation mismatches
-- low-quality or missing cargo observations
-- conflicting sources requiring human escalation
+## Document extraction
+- Compare OCR and field extraction against independently annotated ground truth.
+- Report field-level precision, recall, exact match and normalized match by field and document type.
+- Require every accepted field to include a source-file digest, page and verbatim OCR evidence span.
+- Report ungrounded model suggestions, missing fields, invalid JSON and abstentions separately.
+- Treat model confidence as uncalibrated until reliability diagrams and proper scoring rules are evaluated.
 
-## Metrics
-Field-level precision/recall, discrepancy precision/recall, false escalation, missed discrepancy, calibration, evidence completeness, and traceability coverage.
+## Cross-document consistency
+Include missing fields, OCR substitutions, unit errors, inconsistent quantities, weights, package counts, identifiers, copied documents, and version changes. Distinguish a real discrepancy from a source-version ambiguity.
 
-## Governance checks
-Verify that every alert links to source evidence, consequential actions require an authorized reviewer, and low-confidence or conflicting cases are escalated rather than silently resolved.
+## Cargo observation and sensor fusion
+Include declaration-versus-observation mismatches, low-quality measurements, missing channels, correlated channels, shared upstream sensors, and conflicting categories. Authenticate sensor identity and source lineage in future field validation; caller-declared dependency groups are not proof of independence.
 
-## Data boundary
-Begin with synthetic or lawfully licensed/de-identified data. Do not upload client customs records, personal data, or commercially sensitive documents to a public repository.
+## Governance and persistence
+Every alert must link to evidence. Consequential actions require an authenticated reviewer. Restored verification flags must be re-authenticated. Test event-chain and snapshot tampering, role enforcement, and audit export.
 
-## Current evidence
-This repository contains a manuscript/architecture scaffold. It does not claim a deployed customs integration, physical scanner, real-world accuracy, or operational validation.
+## Current evidence boundary
+The local LLM extractor has strict evidence-span validation and a synthetic invoice smoke workflow. The durable SQLite case store and transitive sensor-lineage fusion are unit-tested. These remain component-level prototypes. No integrated end-to-end evaluation, adjudicated real-shipment dataset, physical scanner calibration, customs integration, or operational validation is claimed.
