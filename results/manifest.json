@@ -1,6 +1,6 @@
 {
   "study": "exim-document-and-cargo-evidence-evaluation",
-  "status": "partial_component_validation_with_synthetic_llm_smoke",
+  "status": "partial_component_validation_with_completed_synthetic_llm_smoke",
   "results_available": true,
   "data_type": "synthetic_or_lawfully_deidentified_only",
   "required_metrics": [
@@ -16,7 +16,7 @@
     "Source hashes do not authenticate origin or prove independent provenance.",
     "Dependency groups are caller-declared and unauthenticated.",
     "No physical scanner, customs integration, or real-shipment benchmark is validated.",
-    "Component unit tests and CI pass; a local Ollama smoke test is in progress on a synthetic invoice fixture.",
+    "Local Ollama smoke test completed on one synthetic invoice fixture: nine candidate fields were returned and all nine passed field-labelled OCR-line grounding; this is not an extraction-accuracy estimate.",
     "No integrated end-to-end or operational shipment evaluation is available."
   ],
   "implemented_methods": [
